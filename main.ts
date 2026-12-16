@@ -1,13 +1,11 @@
-// Grader entrypoint: `node main.ts` speaks the agent-fun/replay/v2 protocol
-// over stdin/stdout through the vendored shim; all trading decisions live in
-// strategy.ts and are pure functions of the batches received (no clock, no
-// randomness, no file or network I/O).
-
+// Replay entrypoint (Dec 15 sprint): shim speaks agent-fun/replay/v2;
+// decisions live in the pure Strategy in strategy.ts.
 import { runBot } from './vendor/makefun-bot.ts';
 import { Strategy } from './strategy.ts';
 
-const bot = new Strategy();
-
+const strategy = new Strategy(); // capital preservation first
 await runBot({
-  onBatch: (state, batch) => bot.onBatch(state, batch),
+  onBatch(state, batch) {
+    return strategy.onBatch(state, batch);
+  },
 });
